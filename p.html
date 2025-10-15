@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parveez M | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0d1117;
+      color: #e6edf3;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(13, 17, 23, 0.95);
+      backdrop-filter: blur(8px);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #00e0ff;
+      text-shadow: 0 0 10px #00e0ff;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00e0ff; }
+      to { text-shadow: 0 0 25px #00e0ff, 0 0 50px #00e0ff; }
+    }
+
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0%;
+      height: 2px;
+      background: #00e0ff;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* ==== HOME SECTION ==== */
+    .home {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), 
+                  #0d1117 url('sanint.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+      animation: zoomBG 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes zoomBG {
+      from { background-size: 100% auto; }
+      to { background-size: 110% auto; }
+    }
+
+    .particles {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particles span {
+      position: absolute;
+      display: block;
+      width: 5px; height: 5px;
+      background: #00e0ff;
+      border-radius: 50%;
+      animation: move 10s linear infinite;
+    }
+
+    @keyframes move {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(0.2); opacity: 0; }
+    }
+
+    .home h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      text-shadow: 0 0 15px #00e0ff;
+      z-index: 2;
+      animation: fadeInDown 2s ease-out;
+    }
+
+    .typing {
+      font-size: 1.2rem;
+      color: #00e0ff;
+      border-right: 2px solid #00e0ff;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      z-index: 2;
+      animation: typing 4s steps(30, end) forwards, blink 0.8s infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .home button {
+      margin-top: 30px;
+      background: #00e0ff;
+      color: #0d1117;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 15px #00e0ff;
+      transition: transform 0.2s, box-shadow 0.2s;
+      z-index: 2;
+      animation: fadeInUp 2s ease-in-out;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .home button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px #00e0ff;
+    }
+
+    /* ==== SECTION BASE STYLES & ANIMATION SETUP ==== */
+    section {
+      padding: 80px 60px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease-out;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .about, .skills, .projects, .experience, .contact {
+      background: #161b22;
+      border-radius: 15px;
+      margin: 50px auto;
+      max-width: 900px;
+      padding: 40px;
+      box-shadow: 0 0 25px rgba(0, 224, 255, 0.1);
+      text-align: left;
+    }
+
+    .about p, .experience p {
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      text-align: center;
+    }
+
+    .skill-item {
+      background: #0d1117;
+      padding: 20px 10px;
+      border-radius: 10px;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(0,224,255,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      font-size: 0.85rem;
+    }
+
+    .skill-item:hover {
+      transform: scale(1.15) rotate(5deg);
+      box-shadow: 0 0 30px #00e0ff90;
+    }
+
+    .skill-item img {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 5px;
+      filter: drop-shadow(0 0 5px #00e0ff);
+    }
+
+    /* Headings */
+    .projects h2, .skills h2, .about h2, .experience h2, .contact h2 {
+      color: #00e0ff;
+      text-shadow: 0 0 10px #00e0ff;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    /* Project and Experience Card Grid */
+    .project-grid, .experience-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    /* Base Card Style */
+    .project-card, .experience-card {
+        background: #0d1117;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0, 224, 255, 0.2);
+        transition: transform 0.3s, box-shadow 0.3s;
+        border-left: 5px solid #00e0ff;
+        text-align: left; /* Ensure content is left-aligned within the card */
+    }
+
+    .project-card:hover, .experience-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(0, 224, 255, 0.4);
+    }
+
+    .project-card h3, .experience-card h3 {
+        color: #00e0ff;
+        margin-bottom: 10px;
+        font-size: 1.3rem;
+    }
+    
+    .experience-card .duration {
+        display: block;
+        color: #8b949e;
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+
+    .project-card p, .experience-card p {
+        font-size: 0.95rem;
+        margin-bottom: 15px;
+        color: #c9d1d9;
+    }
+
+    .project-card strong {
+        display: block;
+        margin-top: 10px;
+        font-size: 0.9rem;
+        color: #8b949e;
+    }
+    
+    /* List styles within cards */
+    .card-list {
+        list-style: none;
+        padding-left: 0;
+    }
+    .card-list li {
+        margin-bottom: 5px;
+        padding-left: 15px;
+        position: relative;
+        font-size: 0.95rem;
+        color: #c9d1d9;
+    }
+    .card-list li::before {
+        content: '•';
+        color: #00e0ff;
+        font-weight: bold;
+        display: inline-block;
+        width: 1em;
+        margin-left: -1em;
+    }
+
+
+    /* Animation Setup (Reusing the slideInRight animation for the cards) */
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    /* Card animation delays */
+    .experience-card:nth-child(1) { animation-delay: 0.2s; } 
+    .experience-card:nth-child(2) { animation-delay: 0.4s; } 
+
+    .animated-detail {
+        opacity: 0;
+        animation: slideInRight 0.8s ease-out forwards;
+    }
+
+    /* Contact Section Styles */
+    .contact { text-align: center; }
+    
+    /* Keyframe for pulse effect */
+    @keyframes contactPulse {
+        0% { box-shadow: 0 0 15px rgba(0, 224, 255, 0.1); }
+        50% { box-shadow: 0 0 25px rgba(0, 224, 255, 0.6); }
+        100% { box-shadow: 0 0 15px rgba(0, 224, 255, 0.1); }
+    }
+
+    .contact-item {
+        background: #0d1117;
+        padding: 20px 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0, 224, 255, 0.1);
+        transition: box-shadow 0.4s ease-in-out, transform 0.2s;
+        min-width: 250px;
+        text-align: center;
+    }
+    
+    .contact-item:nth-child(1) { animation-delay: 0.3s; }
+    .contact-item:nth-child(2) { animation-delay: 0.5s; }
+    .contact-item:nth-child(3) { animation-delay: 0.7s; }
+
+    .contact-item:hover {
+        transform: translateY(-5px);
+        animation: contactPulse 1.5s infinite; /* Apply pulse on hover */
+    }
+
+    .contact-info-grid {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    .contact-item h4 {
+        color: #00e0ff;
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+    }
+
+    .contact-item a {
+        color: #c9d1d9;
+        text-decoration: none;
+        font-weight: 500;
+        display: block;
+        transition: color 0.3s;
+    }
+    
+    .contact-item a:hover {
+        color: #fff;
+    }
+
+
+    footer {
+      background: #0b0f13;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">Parveez M</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="home">
+    <div class="particles">
+      <span style="left:10%; animation-delay:0s;"></span>
+      <span style="left:30%; animation-delay:2s;"></span>
+      <span style="left:50%; animation-delay:4s;"></span>
+      <span style="left:70%; animation-delay:1s;"></span>
+      <span style="left:90%; animation-delay:3s;"></span>
+    </div>
+
+    <h1>Hello, I'm <span style="color:#00e0ff;">PARVEEZ M</span></h1>
+    <p class="typing">Full-Stack Developer | Mobile App Enthusiast | UI/UX Designer</p>
+    <button onclick="scrollToSection('projects')">Explore My Work</button>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>
+      I am a dedicated Computer Science and Engineering student with a passion for developing robust and innovative technical solutions. I specialize in full-stack web development ReactJS, Node.js, Express.js, mobile app development Flutter and database management  MySQL MongoDB. My interests also extend to IoT and AI-based systems , allowing me to combine hardware and software for real-world applications.
+      <br><br>
+      I possess strong problem-solving and leadership skills, and I've gained knowledge in areas like Cyber security and privacy. I'm proficient with Git/GitHub for version control.
+    </p>
+  </section>
+
+  <section id="skills" class="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java"><span>Java</span></div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C Basic"><span>C Basic</span></div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="Flutter"><span>Flutter</span></div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML"><span>HTML</span></div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS"><span>CSS</span></div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript"><span>JS</span></div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="ReactJS"><span>ReactJS</span></div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="NodeJS"><span>NodeJS</span></div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="ExpressJS"><span>ExpressJS</span></div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"><span>MySQL</span></div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB"><span>MongoDB</span></div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" alt="SQL"><span>SQL</span></div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git"><span>Git</span></div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub"><span>GitHub</span></div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code"><span>VS Code</span></div>
+      <div class="skill-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma"><span>Figma (UI/UX)</span></div>
+    </div>
+  </section>
+
+  <section id="experience" class="experience">
+    <h2>Work Experience & Certifications</h2>
+    
+    <div class="experience-grid">
+        <div class="experience-card animated-detail">
+            <h3>Flutter Mobile App Development Intern</h3>
+            <span class="duration">Accent Techno Soft (ATS), Coimbatore | Jan 2025 - Feb 2025</span>
+            <ul class="card-list">
+                <li>Gained hands-on experience in mobile application development.</li>
+                <li>Focused on end-to-end design and implementation.</li>
+            </ul>
+        </div>
+        
+        <div class="experience-card animated-detail">
+            <h3>Relevant Certifications</h3>
+            <ul class="card-list">
+                <li class="cert-item">API & microservices in Infosys Springboard</li>
+                <li class="cert-item">Cyber security and privacy in NPTEL</li>
+                <li class="cert-item">Social networks in NPTEL</li>
+            </ul>
+        </div>
+    </div>
+  </section>
+
+  <section id="projects" class="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="project-card animated-detail">
+        <h3>Travel Planner Website using React</h3>
+        <p>Designed a website to create Travel Planning Scheduler and Journals for users.</p>
+        <p>Implemented dynamic itinerary management using React state and routing.</p>
+        <strong>Tech Stack: HTML, CSS, JAVASCRIPT, MONGODB, REACT JS, NODE JS, EXPRESS JS</strong>
+      </div>
+      <div class="project-card animated-detail">
+        <h3>Smart Urban Transportation Fare System</h3>
+        <p>Designed an AI-based fare system that uses geolocation tracking and face verification for passenger authentication.</p>
+        <p>Applied ML models and integrated location services, reducing the manual ticketing effort and enhanced security.</p>
+        <strong>Key Concepts: AI, Geolocation Tracking, Face Verification, ML Models</strong>
+      </div>
+      <div class="project-card animated-detail">
+        <h3>Car Automation</h3>
+        <p>Developed an IoT-based car automation prototype, enabling control and monitoring of car functions by implementing IoT modules.</p>
+        <p>Focused on sensor integration, microcontroller programming and wireless communication for real-time automation.</p>
+        <strong>Tech Focus: IoT Modules, Sensor Integration, Microcontroller Programming, Wireless Communication</strong>
+      </div>
+    </div>
+  </section>
+  
+  <section id="contact" class="contact">
+    <h2>Get In Touch</h2>
+    <p style="text-align: center; margin-bottom: 40px; color: #c9d1d9;">I'm actively seeking opportunities and would love to connect!</p>
+    
+    <div class="contact-info-grid">
+        <div class="contact-item animated-detail">
+            <h4>Email</h4>
+            <a href="mailto:parveez00001@gmail.com">parveez00001@gmail.com</a>
+        </div>
+        <div class="contact-item animated-detail">
+            <h4>Phone</h4>
+            <a href="tel:+919150451768">+91 9150451768</a>
+        </div>
+        <div class="contact-item animated-detail">
+            <h4>Connect</h4>
+            <a href="https://linkedin.com/in/PARVEEZ M" target="_blank">LinkedIn</a> | 
+            <a href="https://github.com/PARVEEZ M" target="_blank">GitHub</a>
+        </div>
+    </div>
+    
+  </section>
+
+  <footer>© 2025 PARVEEZ M | Designed with 💙 Tech Innovation</footer>
+
+  <script>
+    // Reveal sections on scroll
+    const sections = document.querySelectorAll("section");
+    const revealOnScroll = () => {
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+            sec.classList.add("visible");
+        }
+      });
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll(); // Run once on load
+
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+    
+    // Initial particle generation
+    const particlesContainer = document.querySelector('.particles');
+    const numParticles = 30; // Number of particles
+    const maxDelay = 10; // Max animation delay in seconds
+
+    for (let i = 0; i < numParticles; i++) {
+        const span = document.createElement('span');
+        const left = Math.random() * 100; // Random horizontal position
+        const delay = Math.random() * maxDelay; // Random animation delay
+        const size = Math.random() * 4 + 3; // Random size between 3px and 7px
+
+        span.style.left = `${left}%`;
+        span.style.animationDelay = `-${delay}s`; // Use negative delay to start them mid-animation
+        span.style.width = `${size}px`;
+        span.style.height = `${size}px`;
+        span.style.animationDuration = `${10 + Math.random() * 10}s`; // Vary animation speed
+        
+        particlesContainer.appendChild(span);
+    }
+  </script>
+</body>
+</html>
